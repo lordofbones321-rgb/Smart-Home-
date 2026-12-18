@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using SmartHome.Dialogs;
-using SmartHome.Models;
+using Smart_Home;
 using SmartHome.Services;
 
 namespace SmartHome.Pages
@@ -27,7 +27,7 @@ namespace SmartHome.Pages
             try
             {
                 List<Scenario> scenarios;
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     scenarios = SmartHomeService.Scenarios(db)
                         .Include(s => s.User)
@@ -67,7 +67,7 @@ namespace SmartHome.Pages
 
             if (AppSession.IsAdmin)
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var owners = db.Users.OrderBy(u => u.FIO)
                         .Select(u => new FormOption(u.ID, u.FIO + " (" + u.Login + ")"))
@@ -106,7 +106,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     db.Scenarios.Add(new Scenario
                     {
@@ -141,7 +141,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var item = db.Scenarios.Find(scenario.ID);
                     if (item == null)
@@ -225,7 +225,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var item = db.Scenarios.Find(scenario.ID);
                     if (item == null)
@@ -245,5 +245,15 @@ namespace SmartHome.Pages
                 LoadScenarios();
             }
         }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var main = Window.GetWindow(this) as MainWindow;
+            if (main != null)
+            {
+                main.ShowShell();
+            }
+        }
     }
 }
+
+

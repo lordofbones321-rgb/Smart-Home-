@@ -4,136 +4,133 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
-      d:DesignHeight="760" d:DesignWidth="1100"
+      d:DesignHeight="450" d:DesignWidth="900"
       Title="Мониторинг"
       Background="{DynamicResource BgBrush}"
       Foreground="{DynamicResource TextBrush}"
-      FontFamily="Segoe UI"
+      FontFamily="Open Sans"
       Loaded="Page_Loaded">
 
-    <Grid Margin="28,22,28,20">
+    <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0">
-            <StackPanel MaxWidth="620" HorizontalAlignment="Left">
-                <TextBlock Text="Мониторинг" Style="{StaticResource PageTitle}" />
-                <TextBlock Text="Показания датчиков и журнал событий устройств — история изменений и срабатываний"
-                           Style="{StaticResource PageSubtitle}" />
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <Button x:Name="EditButton" Content="Изменить" Style="{StaticResource SecondaryButton}"
-                        Click="EditButton_Click" Margin="0,0,8,0" />
-                <Button x:Name="DeleteButton" Content="Удалить" Style="{StaticResource DangerButton}"
-                        Click="DeleteButton_Click" Margin="0,0,10,0" />
-                <Button x:Name="AddButton" Content="Добавить показание"
-                        Click="AddButton_Click" />
-            </StackPanel>
-        </Grid>
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <Button Content="← Назад" Width="100" Margin="0,0,10,0" Click="BackButton_Click" />
+            <TextBlock Text="Мониторинг" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+        </StackPanel>
 
         <TabControl x:Name="MonitoringTabs"
                     Grid.Row="1"
-                    Margin="0,14,0,0"
-                    SelectionChanged="Tabs_SelectionChanged"
-                    AutomationProperties.AutomationId="MonitoringTabs">
-            <!-- Показания датчиков -->
+                    Margin="0,8,0,0"
+                    SelectionChanged="Tabs_SelectionChanged">
             <TabItem>
                 <TabItem.Header>
                     <TextBlock x:Name="ReadingsTabHeader" Text="Показания датчиков" />
                 </TabItem.Header>
-                <Border Style="{StaticResource Card}" Padding="16,14" Margin="0,8,0,0">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
+                <Grid Margin="0,8,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                            <ComboBox x:Name="ReadingsDeviceFilter" Width="280"
-                                      DisplayMemberPath="Text" SelectionChanged="ReadingFilter_Changed"
-                                      AutomationProperties.AutomationId="ReadingsDeviceFilter" />
-                            <ComboBox x:Name="PeriodFilter" Width="180" Margin="10,0,0,0"
-                                      DisplayMemberPath="Text" SelectionChanged="ReadingFilter_Changed"
-                                      AutomationProperties.AutomationId="ReadingsPeriodFilter" />
-                            <TextBlock x:Name="ReadingsCountText" Style="{StaticResource MutedText}"
-                                       VerticalAlignment="Center" Margin="14,0,0,0" />
-                        </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                        <ComboBox x:Name="ReadingsDeviceFilter"
+                                  Width="280"
+                                  DisplayMemberPath="Text"
+                                  SelectionChanged="ReadingFilter_Changed" />
+                        <ComboBox x:Name="PeriodFilter"
+                                  Width="160"
+                                  Margin="10,0,0,0"
+                                  DisplayMemberPath="Text"
+                                  SelectionChanged="ReadingFilter_Changed" />
+                        <TextBlock x:Name="ReadingsCountText"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource MutedTextBrush}"
+                                   Margin="12,0,0,0" />
+                    </StackPanel>
 
-                        <Grid Grid.Row="1">
-                            <DataGrid x:Name="ReadingsGrid"
-                                      SelectionChanged="ReadingsGrid_SelectionChanged"
-                                      MouseDoubleClick="ReadingsGrid_MouseDoubleClick"
-                                      AutomationProperties.AutomationId="ReadingsGrid">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Дата и время" Width="155"
-                                                        Binding="{Binding ReadingDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" />
-                                    <DataGridTextColumn Header="Устройство" Binding="{Binding Device.Name}" Width="1.7*" MinWidth="170" />
-                                    <DataGridTextColumn Header="Помещение" Binding="{Binding Device.Room.Name}" Width="1.2*" MinWidth="120" />
-                                    <DataGridTextColumn Header="Значение" Binding="{Binding ValueText}" Width="125" />
-                                </DataGrid.Columns>
-                            </DataGrid>
-                            <TextBlock x:Name="EmptyReadingsText"
-                                       Text="Показаний пока нет. Нажмите «Добавить показание», чтобы внести первое измерение."
-                                       Style="{StaticResource MutedText}"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       TextAlignment="Center" Margin="30"
-                                       Visibility="Collapsed" />
-                        </Grid>
+                    <Grid Grid.Row="1">
+                        <DataGrid x:Name="ReadingsGrid"
+                                  SelectionChanged="ReadingsGrid_SelectionChanged"
+                                  MouseDoubleClick="ReadingsGrid_MouseDoubleClick">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Дата и время" Width="150"
+                                                    Binding="{Binding ReadingDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" />
+                                <DataGridTextColumn Header="Устройство" Binding="{Binding Device.Name}" Width="*" />
+                                <DataGridTextColumn Header="Помещение" Binding="{Binding Device.Room.Name}" Width="160" />
+                                <DataGridTextColumn Header="Значение" Binding="{Binding ValueText}" Width="110" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock x:Name="EmptyReadingsText"
+                                   Foreground="{DynamicResource MutedTextBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   TextAlignment="Center"
+                                   Visibility="Collapsed" />
                     </Grid>
-                </Border>
+                </Grid>
             </TabItem>
 
-            <!-- Журнал событий -->
             <TabItem>
                 <TabItem.Header>
                     <TextBlock x:Name="EventsTabHeader" Text="Журнал событий" />
                 </TabItem.Header>
-                <Border Style="{StaticResource Card}" Padding="16,14" Margin="0,8,0,0">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
+                <Grid Margin="0,8,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                            <ComboBox x:Name="EventsDeviceFilter" Width="280"
-                                      DisplayMemberPath="Text" SelectionChanged="EventFilter_Changed"
-                                      AutomationProperties.AutomationId="EventsDeviceFilter" />
-                            <ComboBox x:Name="EventTypeFilter" Width="220" Margin="10,0,0,0"
-                                      DisplayMemberPath="Text" SelectionChanged="EventFilter_Changed"
-                                      AutomationProperties.AutomationId="EventsTypeFilter" />
-                            <TextBlock x:Name="EventsCountText" Style="{StaticResource MutedText}"
-                                       VerticalAlignment="Center" Margin="14,0,0,0" />
-                        </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                        <ComboBox x:Name="EventsDeviceFilter"
+                                  Width="280"
+                                  DisplayMemberPath="Text"
+                                  SelectionChanged="EventFilter_Changed" />
+                        <ComboBox x:Name="EventTypeFilter"
+                                  Width="200"
+                                  Margin="10,0,0,0"
+                                  DisplayMemberPath="Text"
+                                  SelectionChanged="EventFilter_Changed" />
+                        <TextBlock x:Name="EventsCountText"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource MutedTextBrush}"
+                                   Margin="12,0,0,0" />
+                    </StackPanel>
 
-                        <Grid Grid.Row="1">
-                            <DataGrid x:Name="EventsGrid"
-                                      SelectionChanged="EventsGrid_SelectionChanged"
-                                      MouseDoubleClick="EventsGrid_MouseDoubleClick"
-                                      AutomationProperties.AutomationId="EventsGrid">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Дата и время" Width="150"
-                                                        Binding="{Binding EventDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" />
-                                    <DataGridTextColumn Header="Устройство" Binding="{Binding Device.Name}" Width="1.5*" MinWidth="160" />
-                                    <DataGridTextColumn Header="Помещение" Binding="{Binding Device.Room.Name}" Width="1.1*" MinWidth="110" />
-                                    <DataGridTextColumn Header="Событие" Binding="{Binding EventTypeDisplay}" Width="150" />
-                                    <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="1.9*" MinWidth="170" />
-                                    <DataGridTextColumn Header="Сценарий" Binding="{Binding ScenarioName}" Width="125" />
-                                    <DataGridTextColumn Header="Новое значение" Binding="{Binding NewValue}" Width="110" />
-                                </DataGrid.Columns>
-                            </DataGrid>
-                            <TextBlock x:Name="EmptyEventsText"
-                                       Text="Событий пока нет. Нажмите «Добавить событие», чтобы сделать первую запись в журнале."
-                                       Style="{StaticResource MutedText}"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       TextAlignment="Center" Margin="30"
-                                       Visibility="Collapsed" />
-                        </Grid>
+                    <Grid Grid.Row="1">
+                        <DataGrid x:Name="EventsGrid"
+                                  SelectionChanged="EventsGrid_SelectionChanged"
+                                  MouseDoubleClick="EventsGrid_MouseDoubleClick">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Дата и время" Width="150"
+                                                    Binding="{Binding EventDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" />
+                                <DataGridTextColumn Header="Устройство" Binding="{Binding Device.Name}" Width="170" />
+                                <DataGridTextColumn Header="Помещение" Binding="{Binding Device.Room.Name}" Width="120" />
+                                <DataGridTextColumn Header="Событие" Binding="{Binding EventTypeDisplay}" Width="140" />
+                                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*" />
+                                <DataGridTextColumn Header="Сценарий" Binding="{Binding ScenarioName}" Width="120" />
+                                <DataGridTextColumn Header="Новое значение" Binding="{Binding NewValue}" Width="110" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock x:Name="EmptyEventsText"
+                                   Foreground="{DynamicResource MutedTextBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   TextAlignment="Center"
+                                   Visibility="Collapsed" />
                     </Grid>
-                </Border>
+                </Grid>
             </TabItem>
         </TabControl>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+            <Button x:Name="AddButton" Content="Добавить" Width="190" Margin="5" Click="AddButton_Click" />
+            <Button x:Name="EditButton" Content="Изменить" Width="150" Margin="5" Click="EditButton_Click" />
+            <Button x:Name="DeleteButton" Content="Удалить" Width="150" Margin="5" Click="DeleteButton_Click" />
+        </StackPanel>
     </Grid>
 </Page>

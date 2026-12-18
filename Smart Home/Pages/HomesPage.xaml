@@ -4,212 +4,116 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
-      d:DesignHeight="760" d:DesignWidth="1100"
+      d:DesignHeight="450" d:DesignWidth="900"
       Title="Дома и комнаты"
       Background="{DynamicResource BgBrush}"
       Foreground="{DynamicResource TextBrush}"
-      FontFamily="Segoe UI"
+      FontFamily="Open Sans"
       Loaded="Page_Loaded">
 
-    <Page.Resources>
-        <Style x:Key="HomeListItemStyle" TargetType="ListBoxItem">
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="Margin" Value="0,0,0,9" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="Bd"
-                                Background="{DynamicResource SurfaceAltBrush}"
-                                BorderBrush="Transparent"
-                                BorderThickness="1"
-                                CornerRadius="10"
-                                Padding="2">
-                            <ContentPresenter />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource CardBrush}" />
-                            </Trigger>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentSoftBrush}" />
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </Page.Resources>
-
-    <Grid Margin="28,22,28,20">
+    <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="180" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
-            <StackPanel>
-                <TextBlock Text="Дома и комнаты" Style="{StaticResource PageTitle}" />
-                <TextBlock x:Name="PageSubtitleText"
-                           Text="Объекты недвижимости, помещения и установленное в них оборудование"
-                           Style="{StaticResource PageSubtitle}" />
+            <StackPanel Orientation="Horizontal">
+                <Button Content="← Назад" Width="100" Margin="0,0,10,0" Click="BackButton_Click" />
+                <TextBlock Text="Дома и комнаты" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
             </StackPanel>
             <Button Content="Добавить дом"
-                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
                     Click="AddHomeButton_Click" />
         </Grid>
 
-        <Grid Grid.Row="1" Margin="0,18,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="340" />
-                <ColumnDefinition Width="16" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,5">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <TextBox x:Name="SearchBox"
+                     Width="300"
+                     TextChanged="SearchBox_TextChanged" />
+        </StackPanel>
 
-            <!-- Список домов -->
-            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="14,14,14,10">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
+        <Grid Grid.Row="2">
+            <DataGrid x:Name="HomesList"
+                      SelectionChanged="HomesList_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="180" />
+                    <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="*" />
+                    <DataGridTextColumn Header="Площадь" Binding="{Binding AreaText}" Width="80" />
+                    <DataGridTextColumn Header="Помещений" Binding="{Binding RoomsCount}" Width="90" />
+                    <DataGridTextColumn Header="Устройств" Binding="{Binding DevicesCount}" Width="90" />
+                    <DataGridTextColumn Header="Владелец" Binding="{Binding User.FIO}" Width="170" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock x:Name="EmptyHomesText"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center"
+                       Visibility="Collapsed" />
+        </Grid>
 
-                    <TextBox x:Name="SearchBox"
-                             Tag="Поиск по названию или адресу"
-                             TextChanged="SearchBox_TextChanged"
-                             AutomationProperties.AutomationId="HomesSearchBox" />
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <TextBlock x:Name="EmptyDetailText"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center" />
 
-                    <Grid Grid.Row="1" Margin="0,12,0,0">
-                        <ListBox x:Name="HomesList"
-                                 ItemContainerStyle="{StaticResource HomeListItemStyle}"
-                                 SelectionChanged="HomesList_SelectionChanged"
-                                 AutomationProperties.AutomationId="HomesList">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Margin="10,8">
-                                        <TextBlock Text="{Binding Name}"
-                                                   FontSize="14" FontWeight="SemiBold"
-                                                   TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding User.FIO, StringFormat=Владелец: {0}}"
-                                                   FontSize="11" Foreground="{DynamicResource MutedTextBrush}"
-                                                   Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding Address}"
-                                                   FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
-                                                   TextWrapping="Wrap" Margin="0,5,0,0" />
-                                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
-                                            <TextBlock Text="{Binding AreaText}" FontSize="11.5" Foreground="{DynamicResource MutedTextBrush}" />
-                                            <TextBlock Text="  ·  " FontSize="11.5" Foreground="{DynamicResource SubtleTextBrush}" />
-                                            <TextBlock Text="{Binding RoomsCount, StringFormat={}{0} пом.}" FontSize="11.5" Foreground="{DynamicResource MutedTextBrush}" />
-                                            <TextBlock Text="  ·  " FontSize="11.5" Foreground="{DynamicResource SubtleTextBrush}" />
-                                            <TextBlock Text="{Binding DevicesCount, StringFormat={}{0} устр.}" FontSize="11.5" Foreground="{DynamicResource MutedTextBrush}" />
-                                        </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+            <Grid x:Name="DetailGrid" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-                        <TextBlock x:Name="EmptyHomesText"
-                                   Style="{StaticResource MutedText}"
-                                   TextAlignment="Center"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   Margin="16"
-                                   Visibility="Collapsed" />
-                    </Grid>
+                <Grid Grid.Row="0">
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock x:Name="HomeNameText" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock x:Name="HomeAddressText" Margin="0,3,0,0" TextWrapping="Wrap" />
+                        <TextBlock x:Name="HomeMetaText" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" Margin="0,3,0,0" TextWrapping="Wrap" />
+                        <TextBlock x:Name="HomeDescriptionText" TextWrapping="Wrap" Margin="0,5,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <Button x:Name="EditHomeButton" Content="Изменить" Width="100" Margin="0,0,5,0" Click="EditHomeButton_Click" />
+                        <Button x:Name="DeleteHomeButton" Content="Удалить" Width="100" Click="DeleteHomeButton_Click" />
+                    </StackPanel>
                 </Grid>
-            </Border>
 
-            <!-- Карточка выбранного дома -->
-            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="20,18">
-                <Grid>
-                    <TextBlock x:Name="EmptyDetailText"
-                               Text="Выберите дом в списке слева, чтобы посмотреть его помещения"
-                               Style="{StaticResource MutedText}"
-                               FontSize="13.5"
+                <Grid Grid.Row="1" Margin="0,10,0,5">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Помещения" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock x:Name="RoomsCountText" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="8,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Добавить комнату" Width="150" Margin="0,0,5,0" Click="AddRoomButton_Click" />
+                        <Button x:Name="EditRoomButton" Content="Изменить" Width="95" Margin="0,0,5,0" Click="EditRoomButton_Click" />
+                        <Button x:Name="DeleteRoomButton" Content="Удалить" Width="95" Click="DeleteRoomButton_Click" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Row="2">
+                    <DataGrid x:Name="RoomsGrid"
+                              SelectionChanged="RoomsGrid_SelectionChanged"
+                              MouseDoubleClick="RoomsGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Помещение" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Этаж" Binding="{Binding FloorText}" Width="70" />
+                            <DataGridTextColumn Header="Площадь" Binding="{Binding AreaText}" Width="100" />
+                            <DataGridTextColumn Header="Устройства" Binding="{Binding Devices.Count, StringFormat={}{0} шт.}" Width="100" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="EmptyRoomsText"
+                               Foreground="{DynamicResource MutedTextBrush}"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
                                TextAlignment="Center"
-                               Margin="40" />
-
-                    <Grid x:Name="DetailGrid" Visibility="Collapsed">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-
-                        <Grid Grid.Row="0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,12,0">
-                                <TextBlock x:Name="HomeNameText" FontSize="23" FontWeight="Bold" TextWrapping="Wrap" />
-                                <TextBlock x:Name="HomeAddressText" Style="{StaticResource MutedText}" FontSize="13" Margin="0,5,0,0" />
-                                <TextBlock x:Name="HomeMetaText" FontSize="11.5" Foreground="{DynamicResource SubtleTextBrush}" Margin="0,7,0,0" TextWrapping="Wrap" />
-                            </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
-                                <Button Content="Изменить" Style="{StaticResource SecondaryButton}" Click="EditHomeButton_Click" Margin="0,0,8,0" />
-                                <Button Content="Удалить" Style="{StaticResource DangerButton}" Click="DeleteHomeButton_Click" />
-                            </StackPanel>
-                        </Grid>
-
-                        <TextBlock x:Name="HomeDescriptionText"
-                                   Grid.Row="1"
-                                   FontSize="13" Foreground="{DynamicResource MutedTextBrush}"
-                                   TextWrapping="Wrap" LineHeight="20"
-                                   Margin="0,14,0,0" />
-
-                        <Grid Grid.Row="2" Margin="0,20,0,10">
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="Помещения" Style="{StaticResource SectionTitle}" />
-                                <TextBlock x:Name="RoomsCountText" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="9,2,0,0" />
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button x:Name="DeleteRoomButton"
-                                        Content="Удалить"
-                                        Style="{StaticResource GhostButton}"
-                                        Foreground="{DynamicResource DangerBrush}"
-                                        Click="DeleteRoomButton_Click"
-                                        Margin="0,0,4,0" />
-                                <Button x:Name="EditRoomButton"
-                                        Content="Изменить"
-                                        Style="{StaticResource SecondaryButton}"
-                                        Click="EditRoomButton_Click"
-                                        Margin="0,0,8,0" />
-                                <Button Content="Добавить комнату"
-                                        Click="AddRoomButton_Click" />
-                            </StackPanel>
-                        </Grid>
-
-                        <Grid Grid.Row="3">
-                            <DataGrid x:Name="RoomsGrid"
-                                      SelectionChanged="RoomsGrid_SelectionChanged"
-                                      MouseDoubleClick="RoomsGrid_MouseDoubleClick"
-                                      AutomationProperties.AutomationId="RoomsGrid">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Помещение" Binding="{Binding Name}" Width="*" />
-                                    <DataGridTextColumn Header="Этаж" Binding="{Binding FloorText}" Width="80" />
-                                    <DataGridTextColumn Header="Площадь" Binding="{Binding AreaText}" Width="110" />
-                                    <DataGridTextColumn Header="Устройства" Binding="{Binding Devices.Count, StringFormat={}{0} шт.}" Width="120" />
-                                </DataGrid.Columns>
-                            </DataGrid>
-                            <TextBlock x:Name="EmptyRoomsText"
-                                       Text="В этом доме пока нет помещений. Добавьте первую комнату."
-                                       Style="{StaticResource MutedText}"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       TextAlignment="Center"
-                                       Margin="20"
-                                       Visibility="Collapsed" />
-                        </Grid>
-                    </Grid>
+                               Visibility="Collapsed" />
                 </Grid>
-            </Border>
+            </Grid>
         </Grid>
     </Grid>
 </Page>

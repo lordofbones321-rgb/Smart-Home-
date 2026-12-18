@@ -4,122 +4,75 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
-      d:DesignHeight="760" d:DesignWidth="1100"
+      d:DesignHeight="450" d:DesignWidth="900"
       Title="Пользователи"
       Background="{DynamicResource BgBrush}"
       Foreground="{DynamicResource TextBrush}"
-      FontFamily="Segoe UI"
+      FontFamily="Open Sans"
       Loaded="Page_Loaded">
 
-    <Grid Margin="28,22,28,20">
+    <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
-            <StackPanel MaxWidth="420" HorizontalAlignment="Left">
-                <TextBlock Text="Пользователи" Style="{StaticResource PageTitle}" />
-                <TextBlock x:Name="SummaryText"
-                           Text="Учётные записи администраторов и владельцев домов"
-                           Style="{StaticResource PageSubtitle}" />
+            <StackPanel Orientation="Horizontal">
+                <Button Content="← Назад" Width="100" Margin="0,0,10,0" Click="BackButton_Click" />
+                <TextBlock Text="Пользователи" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
             </StackPanel>
+
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <Button x:Name="EditButton" Content="Изменить" Style="{StaticResource SecondaryButton}"
-                        Click="EditButton_Click" Margin="0,0,8,0" />
-                <Button x:Name="DeleteButton" Content="Удалить" Style="{StaticResource DangerButton}"
-                        Click="DeleteButton_Click" Margin="0,0,10,0" />
-                <Button Content="Добавить пользователя" Click="AddButton_Click" />
+                <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0" />
+                <TextBox x:Name="SearchBox" Width="220" TextChanged="SearchBox_TextChanged" />
+                <TextBlock Text="Роль:" VerticalAlignment="Center" Margin="10,0,5,0" />
+                <ComboBox x:Name="RoleFilter"
+                          Width="160"
+                          DisplayMemberPath="Text"
+                          SelectionChanged="RoleFilter_SelectionChanged" />
             </StackPanel>
         </Grid>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,12">
-            <TextBox x:Name="SearchBox" Width="300"
-                     Tag="Поиск по ФИО или логину"
-                     TextChanged="SearchBox_TextChanged"
-                     AutomationProperties.AutomationId="UsersSearchBox" />
-            <ComboBox x:Name="RoleFilter" Width="200" Margin="10,0,0,0"
-                      DisplayMemberPath="Text" SelectionChanged="RoleFilter_SelectionChanged"
-                      AutomationProperties.AutomationId="UsersRoleFilter" />
-            <TextBlock x:Name="CountText" Style="{StaticResource MutedText}"
-                       VerticalAlignment="Center" Margin="14,0,0,0" />
-        </StackPanel>
+        <Grid Grid.Row="1" Margin="0,8,0,5">
+            <TextBlock x:Name="SummaryText"
+                       FontSize="12"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       VerticalAlignment="Center" />
+            <TextBlock x:Name="CountText"
+                       FontSize="12"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center" />
+        </Grid>
 
-        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0">
-            <Grid>
-                <DataGrid x:Name="UsersGrid"
-                          SelectionChanged="UsersGrid_SelectionChanged"
-                          MouseDoubleClick="UsersGrid_MouseDoubleClick"
-                          AutomationProperties.AutomationId="UsersGrid">
-                    <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="Пользователь" Width="2.4*" MinWidth="230">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border Width="34" Height="34" CornerRadius="17"
-                                                Background="{DynamicResource AccentSoftBrush}" Margin="0,0,10,0">
-                                            <TextBlock Text="{Binding Initials}" FontSize="11" FontWeight="Bold"
-                                                       Foreground="{DynamicResource AccentSoftTextBrush}"
-                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        </Border>
-                                        <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding FIO}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Text="{Binding Login, StringFormat=@{0}}" FontSize="11"
-                                                       Foreground="{DynamicResource MutedTextBrush}" Margin="0,2,0,0" />
-                                        </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTemplateColumn Header="Роль" Width="150">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Border CornerRadius="8" Padding="9,4" HorizontalAlignment="Left">
-                                        <Border.Style>
-                                            <Style TargetType="Border">
-                                                <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Role}" Value="Admin">
-                                                        <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Role}" Value="User">
-                                                        <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Border.Style>
-                                        <TextBlock Text="{Binding RoleDisplay}" FontSize="11" FontWeight="SemiBold">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding Role}" Value="Admin">
-                                                            <Setter Property="Foreground" Value="{DynamicResource AccentSoftTextBrush}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding Role}" Value="User">
-                                                            <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                    </Border>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Домов" Binding="{Binding Homes.Count}" Width="90" />
-                        <DataGridTextColumn Header="Сценариев" Binding="{Binding Scenarios.Count}" Width="105" />
-                        <DataGridTextColumn Header="Платежей" Binding="{Binding Payments.Count}" Width="105" />
-                    </DataGrid.Columns>
-                </DataGrid>
-                <TextBlock x:Name="EmptyUsersText"
-                           Text="Пользователи не найдены."
-                           Style="{StaticResource MutedText}"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           TextAlignment="Center" Margin="30"
-                           Visibility="Collapsed" />
-            </Grid>
-        </Border>
+        <Grid Grid.Row="2">
+            <DataGrid x:Name="UsersGrid"
+                      SelectionChanged="UsersGrid_SelectionChanged"
+                      MouseDoubleClick="UsersGrid_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ФИО" Binding="{Binding FIO}" Width="*" />
+                    <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="120" />
+                    <DataGridTextColumn Header="Роль" Binding="{Binding RoleDisplay}" Width="130" />
+                    <DataGridTextColumn Header="Домов" Binding="{Binding Homes.Count}" Width="80" />
+                    <DataGridTextColumn Header="Сценариев" Binding="{Binding Scenarios.Count}" Width="90" />
+                    <DataGridTextColumn Header="Платежей" Binding="{Binding Payments.Count}" Width="90" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock x:Name="EmptyUsersText"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center"
+                       Visibility="Collapsed" />
+        </Grid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+            <Button Content="Добавить" Width="150" Margin="5" Click="AddButton_Click" />
+            <Button x:Name="EditButton" Content="Изменить" Width="150" Margin="5" Click="EditButton_Click" />
+            <Button x:Name="DeleteButton" Content="Удалить" Width="150" Margin="5" Click="DeleteButton_Click" />
+        </StackPanel>
     </Grid>
 </Page>

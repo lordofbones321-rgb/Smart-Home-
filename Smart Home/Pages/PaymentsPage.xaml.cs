@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartHome.Dialogs;
-using SmartHome.Models;
+using Smart_Home;
 using SmartHome.Services;
 
 namespace SmartHome.Pages
@@ -45,7 +45,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     _allPayments = SmartHomeService.Payments(db)
                         .Include(p => p.User)
@@ -270,7 +270,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     db.Payments.Add(new Payment
                     {
@@ -311,7 +311,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var item = db.Payments.Find(payment.ID);
                     if (item == null)
@@ -353,7 +353,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var item = db.Payments.Find(payment.ID);
                     if (item != null)
@@ -369,5 +369,15 @@ namespace SmartHome.Pages
                 Ui.ShowError(this, ex);
             }
         }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var main = Window.GetWindow(this) as MainWindow;
+            if (main != null)
+            {
+                main.ShowShell();
+            }
+        }
     }
 }
+
+

@@ -4,114 +4,79 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
-      d:DesignHeight="760" d:DesignWidth="1100"
+      d:DesignHeight="450" d:DesignWidth="900"
       Title="Устройства"
       Background="{DynamicResource BgBrush}"
       Foreground="{DynamicResource TextBrush}"
-      FontFamily="Segoe UI"
+      FontFamily="Open Sans"
       Loaded="Page_Loaded">
 
-    <Grid Margin="28,22,28,20">
+    <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Заголовок -->
         <Grid Grid.Row="0">
-            <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-                <TextBlock Text="Устройства" Style="{StaticResource PageTitle}" />
-                <TextBlock Text="Оборудование умного дома, его состояние, мощность и привязка к помещениям"
-                           Style="{StaticResource PageSubtitle}" />
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <Button x:Name="EditButton" Content="Изменить" Style="{StaticResource SecondaryButton}"
-                        Click="EditButton_Click" Margin="0,0,8,0" />
-                <Button x:Name="DeleteButton" Content="Удалить" Style="{StaticResource DangerButton}"
-                        Click="DeleteButton_Click" Margin="0,0,10,0" />
-                <Button Content="Добавить устройство" Click="AddButton_Click" />
-            </StackPanel>
-        </Grid>
-
-        <!-- Поиск и фильтры -->
-        <Grid Grid.Row="1" Margin="0,16,0,12">
             <StackPanel Orientation="Horizontal">
-                <TextBox x:Name="SearchBox" Width="280"
-                         Tag="Поиск: название, модель, серийный номер"
-                         TextChanged="SearchBox_TextChanged"
-                         AutomationProperties.AutomationId="DevicesSearchBox" />
-                <ComboBox x:Name="RoomFilter" Width="200" Margin="10,0,0,0"
-                          DisplayMemberPath="Text" SelectionChanged="Filter_SelectionChanged"
-                          AutomationProperties.AutomationId="DevicesRoomFilter" />
-                <ComboBox x:Name="StatusFilter" Width="160" Margin="10,0,0,0"
-                          DisplayMemberPath="Text" SelectionChanged="Filter_SelectionChanged"
-                          AutomationProperties.AutomationId="DevicesStatusFilter" />
-                <TextBlock x:Name="CountText" Style="{StaticResource MutedText}"
-                           VerticalAlignment="Center" Margin="14,0,0,0" />
+                <Button Content="← Назад" Width="100" Margin="0,0,10,0" Click="BackButton_Click" />
+                <TextBlock Text="Устройства" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0" />
+                <TextBox x:Name="SearchBox" Width="220" TextChanged="SearchBox_TextChanged" />
+                <TextBlock Text="Помещение:" VerticalAlignment="Center" Margin="10,0,5,0" />
+                <ComboBox x:Name="RoomFilter"
+                          Width="200"
+                          DisplayMemberPath="Text"
+                          SelectionChanged="Filter_SelectionChanged" />
+                <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="10,0,5,0" />
+                <ComboBox x:Name="StatusFilter"
+                          Width="150"
+                          DisplayMemberPath="Text"
+                          SelectionChanged="Filter_SelectionChanged" />
             </StackPanel>
         </Grid>
 
-        <!-- Таблица -->
-        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0">
-            <Grid>
-                <DataGrid x:Name="DevicesGrid"
-                          SelectionChanged="DevicesGrid_SelectionChanged"
-                          MouseDoubleClick="DevicesGrid_MouseDoubleClick"
-                          AutomationProperties.AutomationId="DevicesGrid">
-                    <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="Устройство" Width="2.2*" MinWidth="200">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding Subtitle}" FontSize="11"
-                                                   Foreground="{DynamicResource MutedTextBrush}" Margin="0,2,0,0"
-                                                   TextTrimming="CharacterEllipsis" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Помещение" Binding="{Binding Room.Name}" Width="1.2*" MinWidth="110" />
-                        <DataGridTextColumn Header="Тип" Binding="{Binding DeviceType.Name}" Width="1.1*" MinWidth="100" />
-                        <DataGridTemplateColumn Header="Статус" Width="130">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Ellipse Width="8" Height="8" Margin="0,0,7,0">
-                                            <Ellipse.Style>
-                                                <Style TargetType="Ellipse">
-                                                    <Setter Property="Fill" Value="{DynamicResource MutedTextBrush}" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding Status}" Value="Online">
-                                                            <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding Status}" Value="Maintenance">
-                                                            <Setter Property="Fill" Value="{DynamicResource WarningBrush}" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Ellipse.Style>
-                                        </Ellipse>
-                                        <TextBlock Text="{Binding StatusDisplay}" VerticalAlignment="Center" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Мощность" Width="105"
-                                            Binding="{Binding PowerRating, StringFormat={}{0:N0} Вт, TargetNullValue=—}" />
-                        <DataGridTextColumn Header="Установлено" Width="112"
-                                            Binding="{Binding InstallDate, StringFormat={}{0:dd.MM.yyyy}, TargetNullValue=—}" />
-                    </DataGrid.Columns>
-                </DataGrid>
+        <Grid Grid.Row="1" Margin="0,10,0,5">
+            <DataGrid x:Name="DevicesGrid"
+                      SelectionChanged="DevicesGrid_SelectionChanged"
+                      MouseDoubleClick="DevicesGrid_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="180" />
+                    <DataGridTextColumn Header="Модель" Binding="{Binding Model}" Width="140" />
+                    <DataGridTextColumn Header="Серийный номер" Binding="{Binding SerialNumber}" Width="120" />
+                    <DataGridTextColumn Header="Помещение" Binding="{Binding Room.Name}" Width="110" />
+                    <DataGridTextColumn Header="Тип" Binding="{Binding DeviceType.Name}" Width="110" />
+                    <DataGridTextColumn Header="Статус" Binding="{Binding StatusDisplay}" Width="95" />
+                    <DataGridTextColumn Header="Мощность" Width="90"
+                                        Binding="{Binding PowerRating, StringFormat={}{0:N2} Вт, TargetNullValue=—}" />
+                    <DataGridTextColumn Header="Установлено" Width="90"
+                                        Binding="{Binding InstallDate, StringFormat={}{0:dd.MM.yyyy}, TargetNullValue=—}" />
+                </DataGrid.Columns>
+            </DataGrid>
 
-                <TextBlock x:Name="EmptyDevicesText"
-                           Text="Устройств пока нет. Нажмите «Добавить устройство», чтобы подключить первое оборудование."
-                           Style="{StaticResource MutedText}"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           TextAlignment="Center" Margin="30"
-                           Visibility="Collapsed" />
-            </Grid>
-        </Border>
+            <TextBlock x:Name="EmptyDevicesText"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center"
+                       Margin="20"
+                       Visibility="Collapsed" />
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,5,0,0">
+            <TextBlock x:Name="CountText"
+                       FontSize="12"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Добавить" Width="150" Margin="5" Click="AddButton_Click" />
+                <Button x:Name="EditButton" Content="Изменить" Width="150" Margin="5" Click="EditButton_Click" />
+                <Button x:Name="DeleteButton" Content="Удалить" Width="150" Margin="5" Click="DeleteButton_Click" />
+            </StackPanel>
+        </Grid>
     </Grid>
 </Page>

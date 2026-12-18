@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e7b32a916a8e426d900f0deed7a3d561" Name="Diagram1">
+        <EntityTypeShape EntityType="SmartHomeDBModel.Category" Width="1.5" PointX="3.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SmartHomeDBModel.Device" Width="1.5" PointX="7.5" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SmartHomeDBModel.DeviceEvent" Width="1.5" PointX="9.75" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SmartHomeDBModel.DeviceType" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SmartHomeDBModel.Home" Width="1.5" PointX="3" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SmartHomeDBModel.Payment" Width="1.5" PointX="6" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SmartHomeDBModel.Room" Width="1.5" PointX="5.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SmartHomeDBModel.Scenario" Width="1.5" PointX="3" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SmartHomeDBModel.SensorReading" Width="1.5" PointX="9.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SmartHomeDBModel.User" Width="1.5" PointX="0.75" PointY="6.625" IsExpanded="true" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_Payment_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_Device_DeviceType" ManuallyRouted="false" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_Device_Room" ManuallyRouted="false" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_DeviceEvent_Device" ManuallyRouted="false" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_SensorReading_Device" ManuallyRouted="false" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_DeviceEvent_Scenario" ManuallyRouted="false" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_Home_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_Room_Home" ManuallyRouted="false" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_Payment_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SmartHomeDBModel.FK_Scenario_User" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

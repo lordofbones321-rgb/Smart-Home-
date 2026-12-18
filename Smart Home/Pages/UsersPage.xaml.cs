@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartHome.Dialogs;
-using SmartHome.Models;
+using Smart_Home;
 using SmartHome.Services;
 
 namespace SmartHome.Pages
@@ -43,12 +43,12 @@ namespace SmartHome.Pages
         {
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     _allUsers = db.Users
-                        .Include(u => u.Homes)
-                        .Include(u => u.Scenarios)
-                        .Include(u => u.Payments)
+                        .Include(u => u.Home)
+                        .Include(u => u.Scenario)
+                        .Include(u => u.Payment)
                         .AsNoTracking()
                         .OrderBy(u => u.FIO)
                         .ToList();
@@ -250,7 +250,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     if (db.Users.Any(u => u.Login == login && u.ID != (userId ?? 0)))
                     {
@@ -333,5 +333,15 @@ namespace SmartHome.Pages
                 Ui.ShowError(this, ex);
             }
         }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var main = Window.GetWindow(this) as MainWindow;
+            if (main != null)
+            {
+                main.ShowShell();
+            }
+        }
     }
 }
+
+

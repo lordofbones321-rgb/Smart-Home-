@@ -1,67 +1,58 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Фон и поверхности -->
-    <SolidColorBrush x:Key="BgBrush" Color="#F3F6FA" />
+    <SolidColorBrush x:Key="BgBrush" Color="#FFFDF8" />
     <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#F7FAFC" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#F6F1E7" />
     <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="BorderBrush" Color="#E2E8F0" />
-    <SolidColorBrush x:Key="BorderStrongBrush" Color="#CBD5E1" />
-    <SolidColorBrush x:Key="ChartTrackBrush" Color="#EDF2F6" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#B9B0A2" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#A7896A" />
+    <SolidColorBrush x:Key="ChartTrackBrush" Color="#ECE5D9" />
 
-    <!-- Текст -->
-    <SolidColorBrush x:Key="TextBrush" Color="#14232E" />
-    <SolidColorBrush x:Key="MutedTextBrush" Color="#64748B" />
-    <SolidColorBrush x:Key="SubtleTextBrush" Color="#94A3B8" />
-    <SolidColorBrush x:Key="FooterTextBrush" Color="#64748B" />
+    <SolidColorBrush x:Key="TextBrush" Color="#2B241E" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#6A5F53" />
+    <SolidColorBrush x:Key="SubtleTextBrush" Color="#8C8175" />
+    <SolidColorBrush x:Key="FooterTextBrush" Color="#2B241E" />
 
-    <!-- Акцент -->
-    <SolidColorBrush x:Key="AccentBrush" Color="#0F766E" />
-    <SolidColorBrush x:Key="AccentHoverBrush" Color="#0D5F59" />
-    <SolidColorBrush x:Key="AccentPressedBrush" Color="#0B4F4A" />
-    <SolidColorBrush x:Key="AccentSoftBrush" Color="#D9F3EE" />
-    <SolidColorBrush x:Key="AccentSoftTextBrush" Color="#0B5F59" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#8A4B2A" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#713C20" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#5A2F18" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#F4DFCE" />
+    <SolidColorBrush x:Key="AccentSoftTextBrush" Color="#6B3519" />
     <SolidColorBrush x:Key="OnAccentTextBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="FocusBrush" Color="#0F766E" />
-    <SolidColorBrush x:Key="SelectionBrush" Color="#D9F3EE" />
+    <SolidColorBrush x:Key="FocusBrush" Color="#8A4B2A" />
+    <SolidColorBrush x:Key="SelectionBrush" Color="#E9D3BF" />
     <SolidColorBrush x:Key="AvatarTextBrush" Color="#FFFFFF" />
 
-    <!-- Статусы -->
-    <SolidColorBrush x:Key="DangerBrush" Color="#DC2626" />
-    <SolidColorBrush x:Key="DangerSoftBrush" Color="#FEE2E2" />
-    <SolidColorBrush x:Key="SuccessBrush" Color="#16A34A" />
-    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#DCFCE7" />
-    <SolidColorBrush x:Key="WarningBrush" Color="#D97706" />
-    <SolidColorBrush x:Key="WarningSoftBrush" Color="#FEF3C7" />
-    <SolidColorBrush x:Key="InfoBrush" Color="#2563EB" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#A4262C" />
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#F4D5D7" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#2F6B3C" />
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#D9EAD9" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#9C6500" />
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#F7E8C4" />
+    <SolidColorBrush x:Key="InfoBrush" Color="#355C7D" />
 
-    <!-- Верхняя панель и подвал -->
-    <SolidColorBrush x:Key="TopBarBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="FooterBrush" Color="#ECF2F7" />
+    <SolidColorBrush x:Key="TopBarBrush" Color="#F4EEE4" />
+    <SolidColorBrush x:Key="FooterBrush" Color="#F4EEE4" />
 
-    <!-- Боковое меню -->
-    <SolidColorBrush x:Key="SidebarBrush" Color="#0C2E2A" />
-    <SolidColorBrush x:Key="SidebarMutedBrush" Color="#8FB3AE" />
-    <SolidColorBrush x:Key="SidebarTextBrush" Color="#D6EFEA" />
-    <SolidColorBrush x:Key="SidebarHoverBrush" Color="#123D39" />
-    <SolidColorBrush x:Key="SidebarActiveBrush" Color="#1A5650" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#4A3728" />
+    <SolidColorBrush x:Key="SidebarMutedBrush" Color="#E8DCCD" />
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SidebarHoverBrush" Color="#5A4333" />
+    <SolidColorBrush x:Key="SidebarActiveBrush" Color="#8A4B2A" />
     <SolidColorBrush x:Key="SidebarActiveTextBrush" Color="#FFFFFF" />
 
-    <!-- Поля ввода -->
     <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="InputBorderBrush" Color="#CBD5E1" />
-    <SolidColorBrush x:Key="InputDisabledBrush" Color="#F1F5F9" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#C9B9A5" />
+    <SolidColorBrush x:Key="InputDisabledBrush" Color="#F2ECE3" />
 
-    <!-- Градиент фирменного блока -->
     <LinearGradientBrush x:Key="HeroGradientBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#0B2F2C" Offset="0" />
-        <GradientStop Color="#0F5B55" Offset="0.55" />
-        <GradientStop Color="#0F766E" Offset="1" />
+        <GradientStop Color="#8A4B2A" Offset="0" />
+        <GradientStop Color="#713C20" Offset="1" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="HeroAccentBrush" Color="#5EEAD4" />
-    <SolidColorBrush x:Key="HeroTextBrush" Color="#F0FDFA" />
-    <SolidColorBrush x:Key="HeroMutedBrush" Color="#B6DDD7" />
-    <SolidColorBrush x:Key="HeroCardBrush" Color="#26FFFFFF" />
+    <SolidColorBrush x:Key="HeroAccentBrush" Color="#F2C28E" />
+    <SolidColorBrush x:Key="HeroTextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="HeroMutedBrush" Color="#F3E3D3" />
+    <SolidColorBrush x:Key="HeroCardBrush" Color="#1AFFFFFF" />
 
 </ResourceDictionary>

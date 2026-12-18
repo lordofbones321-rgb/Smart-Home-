@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartHome.Dialogs;
-using SmartHome.Models;
+using Smart_Home;
 using SmartHome.Services;
 
 namespace SmartHome.Pages
@@ -36,16 +36,16 @@ namespace SmartHome.Pages
         {
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     _types = db.DeviceTypes
-                        .Include(t => t.Devices)
+                        .Include(t => t.Device)
                         .AsNoTracking()
                         .OrderBy(t => t.Name)
                         .ToList();
 
                     _categories = db.Categories
-                        .Include(c => c.Payments)
+                        .Include(c => c.Payment)
                         .AsNoTracking()
                         .OrderBy(c => c.Name)
                         .ToList();
@@ -135,7 +135,7 @@ namespace SmartHome.Pages
             string name = ValueHelper.Str(values["Name"]);
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     if (db.DeviceTypes.Any(t => t.Name == name))
                     {
@@ -178,7 +178,7 @@ namespace SmartHome.Pages
             string name = ValueHelper.Str(values["Name"]);
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     if (db.DeviceTypes.Any(t => t.Name == name && t.ID != type.ID))
                     {
@@ -246,7 +246,7 @@ namespace SmartHome.Pages
             string name = ValueHelper.Str(values["Name"]);
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     if (db.Categories.Any(c => c.Name == name))
                     {
@@ -289,7 +289,7 @@ namespace SmartHome.Pages
             string name = ValueHelper.Str(values["Name"]);
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     if (db.Categories.Any(c => c.Name == name && c.ID != category.ID))
                     {
@@ -340,5 +340,15 @@ namespace SmartHome.Pages
                 Ui.ShowError(this, ex);
             }
         }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var main = Window.GetWindow(this) as MainWindow;
+            if (main != null)
+            {
+                main.ShowShell();
+            }
+        }
     }
 }
+
+

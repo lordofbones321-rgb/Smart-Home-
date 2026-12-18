@@ -5,7 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using SmartHome.Models;
+using Smart_Home;
 using SmartHome.Services;
 
 namespace SmartHome.Pages
@@ -60,10 +60,10 @@ namespace SmartHome.Pages
                 List<Payment> payments;
                 DateTime now = DateTime.Now;
 
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     homes = SmartHomeService.Homes(db)
-                        .Include(h => h.Rooms.Select(r => r.Devices.Select(d => d.DeviceType)))
+                        .Include(h => h.Room.Select(r => r.Device.Select(d => d.DeviceType)))
                         .AsNoTracking()
                         .ToList();
 
@@ -104,7 +104,7 @@ namespace SmartHome.Pages
                 else greeting = "Добрый вечер";
 
                 string firstName = AppSession.CurrentUser == null ? "пользователь" : AppSession.CurrentUser.FirstName;
-                GreetingText.Text = greeting + ", " + firstName + "! Вот что происходит в ваших домах сейчас.";
+                GreetingText.Text = greeting + ", " + firstName + "!";
                 UpdatedAtText.Text = "Обновлено в " + now.ToString("HH:mm");
 
                 // Карточки
@@ -211,5 +211,15 @@ namespace SmartHome.Pages
             var brush = TryFindResource(key) as Brush;
             return brush ?? Brushes.Gray;
         }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var main = Window.GetWindow(this) as MainWindow;
+            if (main != null)
+            {
+                main.ShowShell();
+            }
+        }
     }
 }
+
+

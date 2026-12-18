@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartHome.Dialogs;
-using SmartHome.Models;
+using Smart_Home;
 using SmartHome.Services;
 
 namespace SmartHome.Pages
@@ -43,7 +43,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     _allDevices = SmartHomeService.Devices(db)
                         .Include(d => d.Room.Home)
@@ -264,7 +264,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var duplicate = db.Devices.Any(d => d.SerialNumber == serial && d.ID != (deviceId ?? 0));
                     if (duplicate)
@@ -323,7 +323,7 @@ namespace SmartHome.Pages
             {
                 int readingsCount;
                 int eventsCount;
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     readingsCount = db.SensorReadings.Count(r => r.DeviceID == device.ID);
                     eventsCount = db.DeviceEvents.Count(ev => ev.DeviceID == device.ID);
@@ -337,7 +337,7 @@ namespace SmartHome.Pages
 
                 if (!Ui.Confirm(this, message, "Удаление устройства")) return;
 
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var item = db.Devices.Find(device.ID);
                     if (item != null)
@@ -354,5 +354,15 @@ namespace SmartHome.Pages
                 Ui.ShowError(this, ex);
             }
         }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var main = Window.GetWindow(this) as MainWindow;
+            if (main != null)
+            {
+                main.ShowShell();
+            }
+        }
     }
 }
+
+

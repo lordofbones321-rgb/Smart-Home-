@@ -1,5 +1,5 @@
-using System;
-using SmartHome.Models;
+﻿using System;
+using Smart_Home;
 
 namespace SmartHome.Services
 {
@@ -44,3 +44,4 @@ namespace SmartHome.Services
         }
     }
 }
+

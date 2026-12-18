@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartHome.Dialogs;
-using SmartHome.Models;
+using Smart_Home;
 using SmartHome.Services;
 
 namespace SmartHome.Pages
@@ -44,7 +44,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     _allDevices = SmartHomeService.Devices(db)
                         .Include(d => d.Room.Home)
@@ -411,7 +411,7 @@ namespace SmartHome.Pages
         {
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     SensorReading reading;
                     if (readingId.HasValue)
@@ -459,7 +459,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var item = db.SensorReadings.Find(reading.ID);
                     if (item != null)
@@ -519,7 +519,7 @@ namespace SmartHome.Pages
         {
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     DeviceEvent item;
                     if (eventId.HasValue)
@@ -571,7 +571,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var entity = db.DeviceEvents.Find(item.ID);
                     if (entity != null)
@@ -587,5 +587,15 @@ namespace SmartHome.Pages
                 Ui.ShowError(this, ex);
             }
         }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var main = Window.GetWindow(this) as MainWindow;
+            if (main != null)
+            {
+                main.ShowShell();
+            }
+        }
     }
 }
+
+

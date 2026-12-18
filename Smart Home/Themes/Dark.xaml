@@ -1,67 +1,58 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Фон и поверхности -->
-    <SolidColorBrush x:Key="BgBrush" Color="#09111D" />
-    <SolidColorBrush x:Key="SurfaceBrush" Color="#101B2D" />
-    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#132036" />
-    <SolidColorBrush x:Key="CardBrush" Color="#101B2D" />
-    <SolidColorBrush x:Key="BorderBrush" Color="#1E2E45" />
-    <SolidColorBrush x:Key="BorderStrongBrush" Color="#2B3D58" />
-    <SolidColorBrush x:Key="ChartTrackBrush" Color="#1B2B40" />
+    <SolidColorBrush x:Key="BgBrush" Color="#1E2A24" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#27362E" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#2F4237" />
+    <SolidColorBrush x:Key="CardBrush" Color="#27362E" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#6F8578" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#A88F4D" />
+    <SolidColorBrush x:Key="ChartTrackBrush" Color="#18231D" />
 
-    <!-- Текст -->
-    <SolidColorBrush x:Key="TextBrush" Color="#E7EEF8" />
-    <SolidColorBrush x:Key="MutedTextBrush" Color="#93A4BC" />
-    <SolidColorBrush x:Key="SubtleTextBrush" Color="#6D809A" />
-    <SolidColorBrush x:Key="FooterTextBrush" Color="#7D90A8" />
+    <SolidColorBrush x:Key="TextBrush" Color="#F1F4F0" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#B9C8BD" />
+    <SolidColorBrush x:Key="SubtleTextBrush" Color="#95A79B" />
+    <SolidColorBrush x:Key="FooterTextBrush" Color="#E8EEE8" />
 
-    <!-- Акцент -->
-    <SolidColorBrush x:Key="AccentBrush" Color="#2DD4BF" />
-    <SolidColorBrush x:Key="AccentHoverBrush" Color="#5EEAD4" />
-    <SolidColorBrush x:Key="AccentPressedBrush" Color="#14B8A6" />
-    <SolidColorBrush x:Key="AccentSoftBrush" Color="#123B39" />
-    <SolidColorBrush x:Key="AccentSoftTextBrush" Color="#7DE8DB" />
-    <SolidColorBrush x:Key="OnAccentTextBrush" Color="#042F2E" />
-    <SolidColorBrush x:Key="FocusBrush" Color="#2DD4BF" />
-    <SolidColorBrush x:Key="SelectionBrush" Color="#123B39" />
-    <SolidColorBrush x:Key="AvatarTextBrush" Color="#042F2E" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#C29B3C" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#D4AC4A" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#A7852F" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#3A4530" />
+    <SolidColorBrush x:Key="AccentSoftTextBrush" Color="#E6D7A6" />
+    <SolidColorBrush x:Key="OnAccentTextBrush" Color="#1E1A10" />
+    <SolidColorBrush x:Key="FocusBrush" Color="#D8B65A" />
+    <SolidColorBrush x:Key="SelectionBrush" Color="#4A5132" />
+    <SolidColorBrush x:Key="AvatarTextBrush" Color="#1E1A10" />
 
-    <!-- Статусы -->
-    <SolidColorBrush x:Key="DangerBrush" Color="#F87171" />
-    <SolidColorBrush x:Key="DangerSoftBrush" Color="#3B1D22" />
-    <SolidColorBrush x:Key="SuccessBrush" Color="#4ADE80" />
-    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#113323" />
-    <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24" />
-    <SolidColorBrush x:Key="WarningSoftBrush" Color="#3A2D12" />
-    <SolidColorBrush x:Key="InfoBrush" Color="#60A5FA" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#E57373" />
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#5A2B32" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#81C784" />
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#2F5137" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#FFD54F" />
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#5C4A1F" />
+    <SolidColorBrush x:Key="InfoBrush" Color="#90CAF9" />
 
-    <!-- Верхняя панель и подвал -->
-    <SolidColorBrush x:Key="TopBarBrush" Color="#0D1726" />
-    <SolidColorBrush x:Key="FooterBrush" Color="#070F1A" />
+    <SolidColorBrush x:Key="TopBarBrush" Color="#1A2520" />
+    <SolidColorBrush x:Key="FooterBrush" Color="#1A2520" />
 
-    <!-- Боковое меню -->
-    <SolidColorBrush x:Key="SidebarBrush" Color="#050F1B" />
-    <SolidColorBrush x:Key="SidebarMutedBrush" Color="#7895A8" />
-    <SolidColorBrush x:Key="SidebarTextBrush" Color="#D7E8E5" />
-    <SolidColorBrush x:Key="SidebarHoverBrush" Color="#0D2233" />
-    <SolidColorBrush x:Key="SidebarActiveBrush" Color="#123D3A" />
-    <SolidColorBrush x:Key="SidebarActiveTextBrush" Color="#EFFFFC" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#111A15" />
+    <SolidColorBrush x:Key="SidebarMutedBrush" Color="#A9B8AD" />
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SidebarHoverBrush" Color="#2B3B31" />
+    <SolidColorBrush x:Key="SidebarActiveBrush" Color="#3E4A31" />
+    <SolidColorBrush x:Key="SidebarActiveTextBrush" Color="#FFFFFF" />
 
-    <!-- Поля ввода -->
-    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#0C1727" />
-    <SolidColorBrush x:Key="InputBorderBrush" Color="#2B3D58" />
-    <SolidColorBrush x:Key="InputDisabledBrush" Color="#111D2E" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#1E2A24" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#4F6558" />
+    <SolidColorBrush x:Key="InputDisabledBrush" Color="#18221C" />
 
-    <!-- Градиент фирменного блока -->
     <LinearGradientBrush x:Key="HeroGradientBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#030B14" Offset="0" />
-        <GradientStop Color="#06201F" Offset="0.55" />
-        <GradientStop Color="#0B3B37" Offset="1" />
+        <GradientStop Color="#27362E" Offset="0" />
+        <GradientStop Color="#1A2520" Offset="1" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="HeroAccentBrush" Color="#5EEAD4" />
-    <SolidColorBrush x:Key="HeroTextBrush" Color="#F0FDFA" />
-    <SolidColorBrush x:Key="HeroMutedBrush" Color="#A6CFC9" />
+    <SolidColorBrush x:Key="HeroAccentBrush" Color="#D8B65A" />
+    <SolidColorBrush x:Key="HeroTextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="HeroMutedBrush" Color="#D5E1D8" />
     <SolidColorBrush x:Key="HeroCardBrush" Color="#14FFFFFF" />
 
 </ResourceDictionary>

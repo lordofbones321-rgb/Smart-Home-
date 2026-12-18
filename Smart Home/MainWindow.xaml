@@ -4,23 +4,21 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="Smart Home — управление умным домом"
-        Width="1360" Height="840"
-        MinWidth="1120" MinHeight="720"
+        Title="Управление умным домом"
+        Width="1200" Height="700"
+        MinWidth="1000" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource BgBrush}"
         Foreground="{DynamicResource TextBrush}"
-        FontFamily="Segoe UI"
-        UseLayoutRounding="True"
-        SnapsToDevicePixels="True"
+        FontFamily="Open Sans"
         Loaded="Window_Loaded"
         Closing="Window_Closing">
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="64" />
+            <RowDefinition Height="45" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="32" />
+            <RowDefinition Height="45" />
         </Grid.RowDefinitions>
 
         <!-- Верхняя панель -->
@@ -28,76 +26,41 @@
                 Background="{DynamicResource TopBarBrush}"
                 BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,0,0,1">
-            <Grid Margin="26,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+            <Grid Margin="15,0">
+                <TextBlock Text="Управление умным домом"
+                           FontSize="14"
+                           Foreground="{DynamicResource TextBrush}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
 
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="38" Height="38" CornerRadius="10" Background="{DynamicResource AccentBrush}">
-                        <TextBlock Text="&#xE80F;"
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="19"
-                                   Foreground="{DynamicResource OnAccentTextBrush}"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center" />
-                    </Border>
-                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Smart Home"
-                                   FontSize="17"
-                                   FontWeight="Bold"
-                                   Foreground="{DynamicResource TextBrush}" />
-                        <TextBlock Text="Система управления умным домом"
-                                   FontSize="11"
-                                   Foreground="{DynamicResource MutedTextBrush}"
-                                   Margin="0,1,0,0" />
-                    </StackPanel>
-                </StackPanel>
-
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Оформление"
-                               FontSize="12"
-                               Foreground="{DynamicResource MutedTextBrush}"
-                               VerticalAlignment="Center"
-                               Margin="0,0,8,0" />
-                    <ComboBox x:Name="ThemeComboBox"
-                              Width="150"
-                              Height="34"
-                              VerticalContentAlignment="Center"
-                              AutomationProperties.AutomationId="ThemeComboBox"
-                              SelectionChanged="ThemeComboBox_SelectionChanged">
-                        <ComboBoxItem Content="Светлая тема" />
-                        <ComboBoxItem Content="Тёмная тема" />
-                    </ComboBox>
-                </StackPanel>
+                <ComboBox x:Name="ThemeComboBox"
+                          Width="190"
+                          Height="28"
+                          HorizontalAlignment="Right"
+                          VerticalAlignment="Center"
+                          SelectionChanged="ThemeComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Стандартная тема" />
+                    <ComboBoxItem Content="Альтернативная тема" />
+                </ComboBox>
             </Grid>
         </Border>
 
-        <!-- Содержимое: страницы авторизации или рабочая область -->
         <Frame x:Name="MainFrame"
                Grid.Row="1"
                NavigationUIVisibility="Hidden"
-               Background="{DynamicResource BgBrush}"
-               Focusable="False" />
+               Background="{DynamicResource BgBrush}" />
 
-        <!-- Нижняя строка состояния -->
-        <Border Grid.Row="2" Background="{DynamicResource FooterBrush}">
-            <Grid Margin="24,0">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" Margin="0,0,7,0" />
-                    <TextBlock Text="SQL Server · SmartHomeDB"
-                               FontSize="11"
-                               Foreground="{DynamicResource FooterTextBrush}"
-                               VerticalAlignment="Center" />
-                </StackPanel>
-                <TextBlock x:Name="DateTimeNow"
-                           HorizontalAlignment="Right"
-                           VerticalAlignment="Center"
-                           FontSize="11"
-                           Foreground="{DynamicResource FooterTextBrush}" />
-            </Grid>
+        <!-- Нижняя панель -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource FooterBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,1,0,0">
+            <TextBlock x:Name="DateTimeNow"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0,0,15,0"
+                       FontSize="12"
+                       Foreground="{DynamicResource TextBrush}" />
         </Border>
     </Grid>
 </Window>

@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using SmartHome.Dialogs;
-using SmartHome.Models;
+using Smart_Home;
 using SmartHome.Services;
 
 namespace SmartHome.Pages
@@ -34,7 +34,7 @@ namespace SmartHome.Pages
                 int scenariosCount;
                 int paymentsCount;
 
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     user = db.Users.AsNoTracking().FirstOrDefault(u => u.ID == AppSession.CurrentUser.ID);
                     if (user == null) return;
@@ -45,12 +45,6 @@ namespace SmartHome.Pages
                     paymentsCount = SmartHomeService.Payments(db).Count();
                 }
 
-                ProfileInitials.Text = user.Initials;
-                ProfileName.Text = user.FIO;
-                ProfileLogin.Text = "@" + user.Login;
-                RoleBadge.Tag = user.Role;
-                RoleBadgeText.Tag = user.Role;
-                RoleBadgeText.Text = user.RoleDisplay;
 
                 FioValueText.Text = user.FIO;
                 LoginValueText.Text = user.Login;
@@ -103,7 +97,7 @@ namespace SmartHome.Pages
             try
             {
                 int currentId = AppSession.CurrentUser.ID;
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     if (db.Users.Any(u => u.Login == login && u.ID != currentId))
                     {
@@ -173,7 +167,7 @@ namespace SmartHome.Pages
             try
             {
                 int currentId = AppSession.CurrentUser.ID;
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var user = db.Users.Find(currentId);
                     if (user == null)
@@ -201,5 +195,17 @@ namespace SmartHome.Pages
                 Ui.ShowError(this, ex);
             }
         }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var main = Window.GetWindow(this) as MainWindow;
+            if (main != null)
+            {
+                main.ShowShell();
+            }
+        }
     }
 }
+
+
+
+

@@ -4,32 +4,38 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
-      d:DesignHeight="760" d:DesignWidth="1100"
+      d:DesignHeight="450" d:DesignWidth="900"
       Title="Сценарии"
       Background="{DynamicResource BgBrush}"
       Foreground="{DynamicResource TextBrush}"
-      FontFamily="Segoe UI"
+      FontFamily="Open Sans"
       Loaded="Page_Loaded">
 
-    <Grid Margin="28,22,28,20">
+    <Grid Margin="10">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
-            <StackPanel MaxWidth="640" HorizontalAlignment="Left">
-                <TextBlock Text="Сценарии" Style="{StaticResource PageTitle}" />
-                <TextBlock x:Name="SummaryText"
-                           Text="Автоматизация действий устройств по расписанию, датчикам или команде пользователя"
-                           Style="{StaticResource PageSubtitle}" />
+            <StackPanel Orientation="Horizontal">
+                <Button Content="← Назад" Width="100" Margin="0,0,10,0" Click="BackButton_Click" />
+                <TextBlock Text="Сценарии" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
             </StackPanel>
             <Button Content="Добавить сценарий"
-                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
                     Click="AddButton_Click" />
         </Grid>
 
-        <Grid Grid.Row="1" Margin="0,18,0,0">
+        <TextBlock x:Name="SummaryText"
+                   Grid.Row="1"
+                   FontSize="12"
+                   Foreground="{DynamicResource MutedTextBrush}"
+                   TextWrapping="Wrap"
+                   Margin="0,8,0,5" />
+
+        <Grid Grid.Row="2">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <ItemsControl x:Name="ScenariosItems">
                     <ItemsControl.ItemsPanel>
@@ -39,80 +45,31 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Style="{StaticResource Card}" Width="330" Height="286" Margin="0,0,14,14" Padding="16,14">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="*" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-
-                                    <Grid Grid.Row="0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <Border Width="38" Height="38" CornerRadius="11"
-                                                Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top">
-                                            <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="17"
-                                                       Foreground="{DynamicResource AccentBrush}"
-                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        </Border>
-                                        <StackPanel Grid.Column="1" Margin="10,0,8,0">
-                                            <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"
-                                                       TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Text="{Binding TriggerSummary}" Style="{StaticResource MutedText}"
-                                                       FontSize="11.5" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
-                                        </StackPanel>
-                                        <Border Grid.Column="2" Width="32" Height="32" CornerRadius="16"
-                                                Background="{DynamicResource AccentSoftBrush}"
-                                                VerticalAlignment="Top" ToolTip="{Binding User.FIO}">
-                                            <TextBlock Text="{Binding User.Initials}" FontSize="11" FontWeight="Bold"
-                                                       Foreground="{DynamicResource AccentSoftTextBrush}"
-                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        </Border>
-                                    </Grid>
-
-                                    <TextBlock Grid.Row="1" Text="{Binding DescriptionText}"
-                                               FontSize="12.5" Foreground="{DynamicResource MutedTextBrush}"
-                                               TextWrapping="Wrap" MaxHeight="62" TextTrimming="CharacterEllipsis"
-                                               LineHeight="18" Margin="0,10,0,0" />
-
-                                    <TextBlock Grid.Row="2" FontSize="10.5" Foreground="{DynamicResource SubtleTextBrush}"
-                                               Margin="0,6,0,0" TextTrimming="CharacterEllipsis">
-                                        <Run Text="Владелец: " /><Run Text="{Binding User.FIO, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding CreatedDate, StringFormat={}{0:dd.MM.yyyy}, Mode=OneWay}" />
+                            <Border Style="{StaticResource Card}" Width="360">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding TriggerSummary}"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               Margin="0,3,0,0" />
+                                    <TextBlock Text="{Binding DescriptionText}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,7,0,0" />
+                                    <TextBlock FontSize="11" Foreground="{DynamicResource MutedTextBrush}" Margin="0,7,0,0">
+                                        <Run Text="Владелец: " /><Run Text="{Binding User.FIO, Mode=OneWay}" /><Run Text="   Создан: " /><Run Text="{Binding CreatedDate, StringFormat={}{0:dd.MM.yyyy}, Mode=OneWay}" />
                                     </TextBlock>
 
-                                    <CheckBox Grid.Row="4"
-                                              Style="{StaticResource ToggleSwitch}"
+                                    <CheckBox Content="{Binding StatusText}"
                                               IsChecked="{Binding IsActive, Mode=OneWay}"
-                                              Content="{Binding StatusText}"
                                               Click="ActiveToggle_Click"
-                                              Margin="0,0,0,2" />
+                                              Margin="0,10,0,0" />
 
-                                    <Grid Grid.Row="5" Margin="0,10,0,0">
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                            <Button Content="Запустить"
-                                                    Padding="12,7"
-                                                    Click="RunButton_Click"
-                                                    Margin="0,0,8,0" />
-                                            <Button Content="Изменить"
-                                                    Style="{StaticResource SecondaryButton}"
-                                                    Padding="12,7"
-                                                    Click="EditButton_Click"
-                                                    Margin="0,0,4,0" />
-                                            <Button Content="Удалить"
-                                                    Style="{StaticResource GhostButton}"
-                                                    Foreground="{DynamicResource DangerBrush}"
-                                                    Padding="8,6"
-                                                    Click="DeleteButton_Click" />
-                                        </StackPanel>
-                                    </Grid>
-                                </Grid>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                        <Button Content="Запустить" Width="95" Height="30" Margin="0,0,5,0" Click="RunButton_Click" />
+                                        <Button Content="Изменить" Width="90" Height="30" Margin="0,0,5,0" Click="EditButton_Click" />
+                                        <Button Content="Удалить" Width="85" Height="30" Click="DeleteButton_Click" />
+                                    </StackPanel>
+                                </StackPanel>
                             </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -120,21 +77,16 @@
             </ScrollViewer>
 
             <StackPanel x:Name="EmptyPanel"
-                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
                         Visibility="Collapsed">
-                <Border Width="64" Height="64" CornerRadius="18"
-                        Background="{DynamicResource AccentSoftBrush}"
-                        HorizontalAlignment="Center">
-                    <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="28"
-                               Foreground="{DynamicResource AccentBrush}"
-                               HorizontalAlignment="Center" VerticalAlignment="Center" />
-                </Border>
                 <TextBlock Text="Сценариев пока нет"
-                           FontSize="17" FontWeight="SemiBold"
-                           HorizontalAlignment="Center" Margin="0,14,0,0" />
-                <TextBlock Text="Создайте первый сценарий, чтобы автоматизировать свет, климат и безопасность."
-                           Style="{StaticResource MutedText}"
-                           MaxWidth="380" TextAlignment="Center" Margin="0,6,0,0" />
+                           FontSize="18"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Нажмите «Добавить сценарий», чтобы создать первый."
+                           Foreground="{DynamicResource MutedTextBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,0" />
             </StackPanel>
         </Grid>
     </Grid>

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows;
 using System.Windows.Controls;
 using SmartHome.Services;
@@ -25,7 +25,7 @@ namespace SmartHome.Pages
 
             if (login.Length == 0 || password.Length == 0)
             {
-                ShowFormError("Введите логин и пароль.");
+                ShowFormError("Введите логин и пароль");
                 return;
             }
 
@@ -35,7 +35,7 @@ namespace SmartHome.Pages
                 var user = SmartHomeService.Authenticate(login, password);
                 if (user == null)
                 {
-                    ShowFormError("Неверный логин или пароль. Проверьте раскладку клавиатуры.");
+                    ShowFormError("Неверный логин или пароль");
                     PasswordBox.SelectAll();
                     PasswordBox.Focus();
                     return;
@@ -71,27 +71,7 @@ namespace SmartHome.Pages
             {
                 LoginButton.IsEnabled = true;
             }
-        }
-
-        private void DemoAdminButton_Click(object sender, RoutedEventArgs e)
-        {
-            FillDemo("admin", "admin123");
-        }
-
-        private void DemoUserButton_Click(object sender, RoutedEventArgs e)
-        {
-            FillDemo("user", "user123");
-        }
-
-        private void FillDemo(string login, string password)
-        {
-            LoginBox.Text = login;
-            PasswordBox.Password = password;
-            ErrorText.Visibility = Visibility.Collapsed;
-            PasswordBox.Focus();
-        }
-
-        private void RegisterButton_Click(object sender, RoutedEventArgs e)
+        }private void RegisterButton_Click(object sender, RoutedEventArgs e)
         {
             if (NavigationService != null)
             {
@@ -106,3 +86,4 @@ namespace SmartHome.Pages
         }
     }
 }
+

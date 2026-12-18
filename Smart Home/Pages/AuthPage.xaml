@@ -4,210 +4,52 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
-      d:DesignHeight="760" d:DesignWidth="1280"
-      Title="Вход"
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Авторизация"
       Background="{DynamicResource BgBrush}"
       Foreground="{DynamicResource TextBrush}"
-      FontFamily="Segoe UI"
+      FontFamily="Open Sans"
       Loaded="Page_Loaded">
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.04*" />
-            <ColumnDefinition Width="0.96*" />
-        </Grid.ColumnDefinitions>
-
-        <!-- Фирменный блок -->
-        <Border Grid.Column="0" Background="{DynamicResource HeroGradientBrush}" ClipToBounds="True">
-            <Grid>
-                <Ellipse Width="460" Height="460"
-                         Fill="{DynamicResource HeroCardBrush}"
-                         HorizontalAlignment="Right" VerticalAlignment="Top"
-                         Margin="0,-190,-190,0" />
-                <Ellipse Width="340" Height="340"
-                         Fill="{DynamicResource HeroCardBrush}"
-                         HorizontalAlignment="Left" VerticalAlignment="Bottom"
-                         Margin="-150,0,0,-170" />
-
-                <Grid Margin="58,46,58,42">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Width="42" Height="42" CornerRadius="12" Background="#26FFFFFF">
-                            <TextBlock Text="&#xE80F;"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="21"
-                                       Foreground="{DynamicResource HeroTextBrush}"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" />
-                        </Border>
-                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="SMART HOME"
-                                       FontSize="15"
-                                       FontWeight="Bold"
-                                       Foreground="{DynamicResource HeroTextBrush}" />
-                            <TextBlock Text="система управления умным домом"
-                                       FontSize="11"
-                                       Foreground="{DynamicResource HeroMutedBrush}"
-                                       Margin="0,2,0,0" />
-                        </StackPanel>
-                    </StackPanel>
-
-                    <StackPanel Grid.Row="1" VerticalAlignment="Center" MaxWidth="520" HorizontalAlignment="Left">
-                        <TextBlock Text="Дом, который"
-                                   FontSize="43"
-                                   FontWeight="Bold"
-                                   LineHeight="50"
-                                   Foreground="{DynamicResource HeroTextBrush}" />
-                        <TextBlock Text="понимает вас"
-                                   FontSize="43"
-                                   FontWeight="Bold"
-                                   LineHeight="50"
-                                   Foreground="{DynamicResource HeroAccentBrush}" />
-                        <TextBlock Text="Управляйте освещением, климатом, безопасностью и расходами из одного окна. Создавайте сценарии и следите за показаниями датчиков в реальном времени."
-                                   FontSize="15"
-                                   LineHeight="23"
-                                   Foreground="{DynamicResource HeroMutedBrush}"
-                                   TextWrapping="Wrap"
-                                   Margin="0,22,0,0" />
-
-                        <StackPanel Margin="0,32,0,0">
-                            <Grid Margin="0,0,0,14">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="26" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Ellipse Width="9" Height="9" Fill="{DynamicResource HeroAccentBrush}" VerticalAlignment="Center" HorizontalAlignment="Left" />
-                                <TextBlock Grid.Column="1" Text="Свет, климат и техника — в одном приложении"
-                                           FontSize="14" Foreground="{DynamicResource HeroTextBrush}" />
-                            </Grid>
-                            <Grid Margin="0,0,0,14">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="26" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Ellipse Width="9" Height="9" Fill="{DynamicResource HeroAccentBrush}" VerticalAlignment="Center" HorizontalAlignment="Left" />
-                                <TextBlock Grid.Column="1" Text="Сценарии автоматизации и журнал событий"
-                                           FontSize="14" Foreground="{DynamicResource HeroTextBrush}" />
-                            </Grid>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="26" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Ellipse Width="9" Height="9" Fill="{DynamicResource HeroAccentBrush}" VerticalAlignment="Center" HorizontalAlignment="Left" />
-                                <TextBlock Grid.Column="1" Text="Показания датчиков и контроль платежей"
-                                           FontSize="14" Foreground="{DynamicResource HeroTextBrush}" />
-                            </Grid>
-                        </StackPanel>
-                    </StackPanel>
-
-                    <TextBlock Grid.Row="2"
-                               Text="SQL Server · Entity Framework 6 · WPF"
-                               FontSize="11"
-                               Foreground="{DynamicResource HeroMutedBrush}" />
-                </Grid>
-            </Grid>
-        </Border>
-
-        <!-- Форма входа -->
-        <Grid Grid.Column="1">
-            <Border Style="{StaticResource Card}"
-                    Width="440"
-                    Padding="34,32,34,28"
+        <StackPanel Width="330"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center">
-                <StackPanel>
-                    <TextBlock Text="Вход в систему" FontSize="26" FontWeight="Bold" />
-                    <TextBlock Text="Введите логин и пароль своей учётной записи"
-                               Style="{StaticResource MutedText}"
-                               Margin="0,7,0,24" />
 
-                    <TextBlock Text="Логин" Style="{StaticResource FieldLabel}" />
-                    <TextBox x:Name="LoginBox"
-                             Tag="Например, admin"
-                             AutomationProperties.AutomationId="LoginBox"
-                             Margin="0,0,0,16" />
+            <TextBlock Text="Вход в систему"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Управление умным домом"
+                       FontSize="13"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0,5,0,25" />
 
-                    <TextBlock Text="Пароль" Style="{StaticResource FieldLabel}" />
-                    <PasswordBox x:Name="PasswordBox"
-                                 AutomationProperties.AutomationId="PasswordBox"
-                                 Margin="0,0,0,8" />
+            <TextBlock Text="Логин:" />
+            <TextBox x:Name="LoginBox"
+                     Margin="0,4,0,12" />
 
-                    <TextBlock x:Name="ErrorText"
-                               Foreground="{DynamicResource DangerBrush}"
-                               FontSize="12"
-                               TextWrapping="Wrap"
-                               Visibility="Collapsed"
-                               Margin="0,2,0,8" />
+            <TextBlock Text="Пароль:" />
+            <PasswordBox x:Name="PasswordBox"
+                         Margin="0,4,0,8" />
 
-                    <Button x:Name="LoginButton"
-                            Content="Войти"
-                            Height="42"
-                            Margin="0,8,0,0"
-                            IsDefault="True"
-                            Click="LoginButton_Click" />
+            <TextBlock x:Name="ErrorText"
+                       Foreground="{DynamicResource DangerBrush}"
+                       FontSize="12"
+                       TextWrapping="Wrap"
+                       Visibility="Collapsed"
+                       Margin="0,2,0,8" />
 
-                    <Grid Margin="0,20,0,16">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Border Height="1" Background="{DynamicResource BorderBrush}" VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1" Text="или быстрый вход" FontSize="11.5" Foreground="{DynamicResource SubtleTextBrush}" Margin="12,0" />
-                        <Border Grid.Column="2" Height="1" Background="{DynamicResource BorderBrush}" VerticalAlignment="Center" />
-                    </Grid>
+            <Button x:Name="LoginButton"
+                    Content="Войти"
+                    IsDefault="True"
+                    Margin="0,8,0,5"
+                    Click="LoginButton_Click" />
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="10" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Button x:Name="DemoAdminButton"
-                                Grid.Column="0"
-                                Style="{StaticResource SecondaryButton}"
-                                Height="62"
-                                Padding="12,8"
-                                HorizontalContentAlignment="Left"
-                                ToolTip="Заполнить данные администратора"
-                                AutomationProperties.Name="Демо-администратор"
-                                Click="DemoAdminButton_Click">
-                            <StackPanel>
-                                <TextBlock Text="Администратор" FontSize="12.5" FontWeight="SemiBold" />
-                                <TextBlock Text="admin / admin123" FontSize="11.5" Foreground="{DynamicResource MutedTextBrush}" Margin="0,3,0,0" />
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="DemoUserButton"
-                                Grid.Column="2"
-                                Style="{StaticResource SecondaryButton}"
-                                Height="62"
-                                Padding="12,8"
-                                HorizontalContentAlignment="Left"
-                                ToolTip="Заполнить данные владельца дома"
-                                AutomationProperties.Name="Демо-пользователь"
-                                Click="DemoUserButton_Click">
-                            <StackPanel>
-                                <TextBlock Text="Владелец дома" FontSize="12.5" FontWeight="SemiBold" />
-                                <TextBlock Text="user / user123" FontSize="11.5" Foreground="{DynamicResource MutedTextBrush}" Margin="0,3,0,0" />
-                            </StackPanel>
-                        </Button>
-                    </Grid>
-
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,22,0,0">
-                        <TextBlock Text="Нет учётной записи?" Style="{StaticResource MutedText}" VerticalAlignment="Center" />
-                        <Button Content="Зарегистрироваться"
-                                Style="{StaticResource LinkButton}"
-                                Margin="6,0,0,0"
-                                Click="RegisterButton_Click" />
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-        </Grid>
+            <Button Content="Регистрация"
+                    Margin="0,0,0,5"
+                    Click="RegisterButton_Click" />
+        </StackPanel>
     </Grid>
 </Page>

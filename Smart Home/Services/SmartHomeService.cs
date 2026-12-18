@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Infrastructure;
 using System.Data.SqlClient;
 using System.Linq;
-using SmartHome.Models;
+using Smart_Home;
 
 namespace SmartHome.Services
 {
@@ -28,7 +28,7 @@ namespace SmartHome.Services
             string loginText = login.Trim();
             string hash = PasswordHasher.Hash(password);
 
-            using (var db = new SmartHomeEntities())
+            using (var db = new SmartHomeDBEntities())
             {
                 return db.Users.AsNoTracking().FirstOrDefault(u => u.Login == loginText && u.Password == hash);
             }
@@ -44,7 +44,7 @@ namespace SmartHome.Services
             if (string.IsNullOrEmpty(password) || password.Length < 5)
                 throw new InvalidOperationException("Пароль должен содержать не менее 5 символов.");
 
-            using (var db = new SmartHomeEntities())
+            using (var db = new SmartHomeDBEntities())
             {
                 if (db.Users.Any(u => u.Login == login))
                     throw new InvalidOperationException("Пользователь с таким логином уже зарегистрирован.");
@@ -65,7 +65,7 @@ namespace SmartHome.Services
 
         // ------------------------------------------------------------ Видимость
 
-        public static IQueryable<Home> Homes(SmartHomeEntities db)
+        public static IQueryable<Home> Homes(SmartHomeDBEntities db)
         {
             var query = db.Homes.AsQueryable();
             if (AppSession.IsAdmin) return query;
@@ -73,7 +73,7 @@ namespace SmartHome.Services
             return query.Where(h => h.UserID == userId);
         }
 
-        public static IQueryable<Room> Rooms(SmartHomeEntities db)
+        public static IQueryable<Room> Rooms(SmartHomeDBEntities db)
         {
             var query = db.Rooms.AsQueryable();
             if (AppSession.IsAdmin) return query;
@@ -81,7 +81,7 @@ namespace SmartHome.Services
             return query.Where(r => r.Home.UserID == userId);
         }
 
-        public static IQueryable<Device> Devices(SmartHomeEntities db)
+        public static IQueryable<Device> Devices(SmartHomeDBEntities db)
         {
             var query = db.Devices.AsQueryable();
             if (AppSession.IsAdmin) return query;
@@ -89,7 +89,7 @@ namespace SmartHome.Services
             return query.Where(d => d.Room.Home.UserID == userId);
         }
 
-        public static IQueryable<Scenario> Scenarios(SmartHomeEntities db)
+        public static IQueryable<Scenario> Scenarios(SmartHomeDBEntities db)
         {
             var query = db.Scenarios.AsQueryable();
             if (AppSession.IsAdmin) return query;
@@ -97,7 +97,7 @@ namespace SmartHome.Services
             return query.Where(s => s.UserID == userId);
         }
 
-        public static IQueryable<DeviceEvent> Events(SmartHomeEntities db)
+        public static IQueryable<DeviceEvent> Events(SmartHomeDBEntities db)
         {
             var query = db.DeviceEvents.AsQueryable();
             if (AppSession.IsAdmin) return query;
@@ -105,7 +105,7 @@ namespace SmartHome.Services
             return query.Where(e => e.Device.Room.Home.UserID == userId);
         }
 
-        public static IQueryable<SensorReading> Readings(SmartHomeEntities db)
+        public static IQueryable<SensorReading> Readings(SmartHomeDBEntities db)
         {
             var query = db.SensorReadings.AsQueryable();
             if (AppSession.IsAdmin) return query;
@@ -113,7 +113,7 @@ namespace SmartHome.Services
             return query.Where(r => r.Device.Room.Home.UserID == userId);
         }
 
-        public static IQueryable<Payment> Payments(SmartHomeEntities db)
+        public static IQueryable<Payment> Payments(SmartHomeDBEntities db)
         {
             var query = db.Payments.AsQueryable();
             if (AppSession.IsAdmin) return query;
@@ -121,7 +121,7 @@ namespace SmartHome.Services
             return query.Where(p => p.UserID == userId);
         }
 
-        public static IQueryable<User> Users(SmartHomeEntities db)
+        public static IQueryable<User> Users(SmartHomeDBEntities db)
         {
             if (!AppSession.IsAdmin && AppSession.CurrentUser != null)
             {
@@ -143,7 +143,7 @@ namespace SmartHome.Services
         /// <summary>Выполняет сценарий: создаёт событие для каждого устройства владельца.</summary>
         public static int ExecuteScenario(int scenarioId)
         {
-            using (var db = new SmartHomeEntities())
+            using (var db = new SmartHomeDBEntities())
             {
                 var scenario = db.Scenarios.AsNoTracking().FirstOrDefault(s => s.ID == scenarioId);
                 if (scenario == null) throw new InvalidOperationException("Сценарий не найден.");
@@ -178,7 +178,7 @@ namespace SmartHome.Services
 
         public static void DeleteScenario(int scenarioId)
         {
-            using (var db = new SmartHomeEntities())
+            using (var db = new SmartHomeDBEntities())
             using (var transaction = db.Database.BeginTransaction())
             {
                 var scenario = db.Scenarios.Find(scenarioId);
@@ -201,7 +201,7 @@ namespace SmartHome.Services
             if (AppSession.CurrentUser != null && AppSession.CurrentUser.ID == userId)
                 throw new InvalidOperationException("Нельзя удалить собственную учётную запись.");
 
-            using (var db = new SmartHomeEntities())
+            using (var db = new SmartHomeDBEntities())
             using (var transaction = db.Database.BeginTransaction())
             {
                 var user = db.Users.Find(userId);
@@ -224,7 +224,7 @@ namespace SmartHome.Services
 
         public static void DeleteDeviceType(int typeId)
         {
-            using (var db = new SmartHomeEntities())
+            using (var db = new SmartHomeDBEntities())
             {
                 if (db.Devices.Any(d => d.DeviceTypeID == typeId))
                     throw new InvalidOperationException("Нельзя удалить тип: к нему привязаны устройства.");
@@ -239,7 +239,7 @@ namespace SmartHome.Services
 
         public static void DeleteCategory(int categoryId)
         {
-            using (var db = new SmartHomeEntities())
+            using (var db = new SmartHomeDBEntities())
             {
                 if (db.Payments.Any(p => p.CategoryID == categoryId))
                     throw new InvalidOperationException("Нельзя удалить категорию: по ней уже есть платежи.");
@@ -323,3 +323,4 @@ namespace SmartHome.Services
         }
     }
 }
+

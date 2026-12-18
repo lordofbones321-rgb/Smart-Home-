@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartHome.Dialogs;
-using SmartHome.Models;
+using Smart_Home;
 using SmartHome.Services;
 
 namespace SmartHome.Pages
@@ -39,11 +39,11 @@ namespace SmartHome.Pages
                 List<Home> homes;
                 string search = (SearchBox.Text ?? string.Empty).Trim();
 
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var query = SmartHomeService.Homes(db)
                         .Include(h => h.User)
-                        .Include(h => h.Rooms.Select(r => r.Devices))
+                        .Include(h => h.Room.Select(r => r.Device))
                         .AsNoTracking();
 
                     if (search.Length > 0)
@@ -169,7 +169,7 @@ namespace SmartHome.Pages
 
             if (AppSession.IsAdmin)
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var owners = db.Users
                         .OrderBy(u => u.FIO)
@@ -197,7 +197,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var home = new Home
                     {
@@ -230,7 +230,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var home = db.Homes.Find(homeId);
                     if (home == null)
@@ -269,7 +269,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var item = db.Homes.Find(home.ID);
                     if (item != null)
@@ -314,7 +314,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     db.Rooms.Add(new Room
                     {
@@ -353,7 +353,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var item = db.Rooms.Find(room.ID);
                     if (item == null)
@@ -394,7 +394,7 @@ namespace SmartHome.Pages
 
             try
             {
-                using (var db = new SmartHomeEntities())
+                using (var db = new SmartHomeDBEntities())
                 {
                     var item = db.Rooms.Find(room.ID);
                     if (item != null)
@@ -410,5 +410,15 @@ namespace SmartHome.Pages
                 Ui.ShowError(this, ex);
             }
         }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var main = Window.GetWindow(this) as MainWindow;
+            if (main != null)
+            {
+                main.ShowShell();
+            }
+        }
     }
 }
+
+

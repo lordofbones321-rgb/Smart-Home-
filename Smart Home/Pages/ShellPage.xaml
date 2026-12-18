@@ -4,147 +4,50 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
-      d:DesignHeight="760" d:DesignWidth="1280"
-      Title="Рабочая область"
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Главная"
       Background="{DynamicResource BgBrush}"
       Foreground="{DynamicResource TextBrush}"
-      FontFamily="Segoe UI"
-      Loaded="Page_Loaded"
-      Unloaded="Page_Unloaded">
+      FontFamily="Open Sans">
 
-    <Page.Resources>
-        <Style x:Key="SidebarButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="{DynamicResource SidebarMutedBrush}" />
-            <Setter Property="Padding" Value="12,8" />
-            <Setter Property="HorizontalContentAlignment" Value="Left" />
-        </Style>
-    </Page.Resources>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="252" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+        <!-- Строка пользователя -->
+        <Grid Grid.Row="0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Пользователь: " VerticalAlignment="Center" />
+                <TextBlock x:Name="UserNameText" FontWeight="Bold" VerticalAlignment="Center" />
+                <TextBlock Text="  " />
+                <TextBlock x:Name="UserRoleText" VerticalAlignment="Center" />
+            </StackPanel>
 
-        <!-- Боковое меню -->
-        <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}">
-            <Grid Margin="0,18,0,12">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+            <Button x:Name="LogoutButton"
+                    Content="Выход"
+                    Width="100"
+                    HorizontalAlignment="Right"
+                    Click="LogoutButton_Click" />
+        </Grid>
 
-                <StackPanel Orientation="Horizontal" Margin="18,0,18,10">
-                    <Border Width="38" Height="38" CornerRadius="10" Background="{DynamicResource AccentBrush}">
-                        <TextBlock Text="&#xE80F;"
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="19"
-                                   Foreground="{DynamicResource OnAccentTextBrush}"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center" />
-                    </Border>
-                    <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Smart Home"
-                                   FontSize="16" FontWeight="Bold"
-                                   Foreground="{DynamicResource SidebarTextBrush}" />
-                        <TextBlock Text="Рабочая область"
-                                   FontSize="10.5"
-                                   Foreground="{DynamicResource SidebarMutedBrush}"
-                                   Margin="0,2,0,0" />
-                    </StackPanel>
-                </StackPanel>
+        <!-- Меню разделов -->
+        <StackPanel Grid.Row="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
 
-                <!-- Карточка пользователя -->
-                <Border Grid.Row="1"
-                        Background="{DynamicResource SidebarHoverBrush}"
-                        CornerRadius="12"
-                        Padding="12,10"
-                        Margin="14,8,14,6">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="40" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource AccentBrush}">
-                            <TextBlock x:Name="AvatarText"
-                                       FontSize="13" FontWeight="Bold"
-                                       Foreground="{DynamicResource OnAccentTextBrush}"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" />
-                        </Border>
-                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
-                            <TextBlock x:Name="UserNameText"
-                                       FontSize="12.5" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource SidebarTextBrush}"
-                                       TextTrimming="CharacterEllipsis"
-                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
-                            <TextBlock x:Name="UserRoleText"
-                                       FontSize="11"
-                                       Foreground="{DynamicResource SidebarMutedBrush}"
-                                       Margin="0,2,0,0" />
-                        </StackPanel>
-                    </Grid>
-                </Border>
-
-                <ScrollViewer Grid.Row="2"
-                              VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Disabled"
-                              Margin="0,10,0,0">
-                    <StackPanel>
-                        <TextBlock Text="НАВИГАЦИЯ"
-                                   FontSize="10" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource SidebarMutedBrush}"
-                                   Margin="28,0,0,6" />
-
-                        <RadioButton x:Name="DashboardNav" GroupName="Nav" Style="{StaticResource NavButton}"
-                                     Tag="&#xE80F;" Content="Обзор" Checked="Nav_Checked" />
-                        <RadioButton x:Name="HomesNav" GroupName="Nav" Style="{StaticResource NavButton}"
-                                     Tag="&#xE7F4;" Content="Дома и комнаты" Checked="Nav_Checked" />
-                        <RadioButton x:Name="DevicesNav" GroupName="Nav" Style="{StaticResource NavButton}"
-                                     Tag="&#xE772;" Content="Устройства" Checked="Nav_Checked" />
-                        <RadioButton x:Name="ScenariosNav" GroupName="Nav" Style="{StaticResource NavButton}"
-                                     Tag="&#xE945;" Content="Сценарии" Checked="Nav_Checked" />
-                        <RadioButton x:Name="MonitoringNav" GroupName="Nav" Style="{StaticResource NavButton}"
-                                     Tag="&#xE9D9;" Content="Мониторинг" Checked="Nav_Checked" />
-                        <RadioButton x:Name="PaymentsNav" GroupName="Nav" Style="{StaticResource NavButton}"
-                                     Tag="&#xE8C7;" Content="Платежи" Checked="Nav_Checked" />
-                        <RadioButton x:Name="UsersNav" GroupName="Nav" Style="{StaticResource NavButton}"
-                                     Tag="&#xE716;" Content="Пользователи" Checked="Nav_Checked" />
-                        <RadioButton x:Name="ReferenceNav" GroupName="Nav" Style="{StaticResource NavButton}"
-                                     Tag="&#xE8F1;" Content="Справочники" Checked="Nav_Checked" />
-                        <RadioButton x:Name="ProfileNav" GroupName="Nav" Style="{StaticResource NavButton}"
-                                     Tag="&#xE77B;" Content="Профиль" Checked="Nav_Checked" />
-                    </StackPanel>
-                </ScrollViewer>
-
-                <StackPanel Grid.Row="3" Margin="14,8,14,0">
-                    <Button x:Name="LogoutButton"
-                            Style="{StaticResource SidebarButton}"
-                            Click="LogoutButton_Click"
-                            ToolTip="Выйти из учётной записи">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="15"
-                                       VerticalAlignment="Center" Margin="0,0,10,0" />
-                            <TextBlock Text="Выйти из аккаунта" VerticalAlignment="Center" FontSize="12.5" />
-                        </StackPanel>
-                    </Button>
-                    <TextBlock Text="Smart Home · v1.0"
-                               FontSize="10.5"
-                               Foreground="{DynamicResource SidebarMutedBrush}"
-                               HorizontalAlignment="Center"
-                               Margin="0,8,0,2" />
-                </StackPanel>
-            </Grid>
-        </Border>
-
-        <!-- Содержимое выбранного раздела -->
-        <Frame x:Name="ContentFrame"
-               Grid.Column="1"
-               NavigationUIVisibility="Hidden"
-               Background="{DynamicResource BgBrush}"
-               Focusable="False" />
+            <UniformGrid Columns="3" HorizontalAlignment="Center">
+                <Button x:Name="DashboardNav" Content="Обзор" Width="200" Height="45" Margin="10" Click="DashboardButton_Click" />
+                <Button x:Name="HomesNav" Content="Дома и комнаты" Width="200" Height="45" Margin="10" Click="HomesButton_Click" />
+                <Button x:Name="DevicesNav" Content="Устройства" Width="200" Height="45" Margin="10" Click="DevicesButton_Click" />
+                <Button x:Name="ScenariosNav" Content="Сценарии" Width="200" Height="45" Margin="10" Click="ScenariosButton_Click" />
+                <Button x:Name="MonitoringNav" Content="Мониторинг" Width="200" Height="45" Margin="10" Click="MonitoringButton_Click" />
+                <Button x:Name="PaymentsNav" Content="Платежи" Width="200" Height="45" Margin="10" Click="PaymentsButton_Click" />
+                <Button x:Name="UsersNav" Content="Пользователи" Width="200" Height="45" Margin="10" Click="UsersButton_Click" />
+                <Button x:Name="ReferenceNav" Content="Справочники" Width="200" Height="45" Margin="10" Click="ReferenceButton_Click" />
+                <Button x:Name="ProfileNav" Content="Профиль" Width="200" Height="45" Margin="10" Click="ProfileButton_Click" />
+            </UniformGrid>
+        </StackPanel>
     </Grid>
 </Page>
